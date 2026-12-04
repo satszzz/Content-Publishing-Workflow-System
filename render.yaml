@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: fsd28-content-publishing-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: EDITOR_INVITE_CODE
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
