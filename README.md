@@ -1,6 +1,7 @@
 # FSD-28 — Content Publishing Workflow System (PublishFlow)
 
-> **Assignment ID:** FSD-28 | **Organization:** T.I.M.E. Placement Training Programme
+> **Assignment ID:** FSD-28 | **Organization:** T.I.M.E. Placement Training Programme  
+> **Live Site:** https://content-publishing-workflow-system.vercel.app
 
 ## 1. Project Overview
 
@@ -12,9 +13,9 @@ The system strictly enforces **JWT authentication**, **server-side role-based ac
 
 ## 2. Live Deployment Links
 
-- **Live Frontend URL (Vercel):** `https://your-frontend-app.vercel.app` *(replace after deploying `frontend/` to Vercel)*
-- **Live Backend URL (Render):** `https://your-backend-service.onrender.com` *(replace after deploying `backend/` to Render)*
-- **Backend Health Check:** `https://your-backend-service.onrender.com/api/health`
+- **Live Frontend URL (Vercel):** https://content-publishing-workflow-system.vercel.app
+- **Live Backend URL (Render):** https://content-publishing-workflow-system.onrender.com
+- **Backend Health Check:** https://content-publishing-workflow-system.onrender.com/api/health
 
 ---
 
