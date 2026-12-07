@@ -1,0 +1,398 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1445 955" width="1445" height="955" style="font-family: Inter, Segoe UI, Arial, sans-serif; background:#F8FAFC;">
+<rect width="100%" height="100%" fill="#F8FAFC"/>
+<rect x="30" y="20" width="1385" height="64" rx="12" fill="#0F172A"/>
+<text x="54" y="47" font-size="19" font-weight="700" fill="#FFFFFF">FSD-28 Content Publishing Workflow System — MongoDB Collections ERD</text>
+<text x="54" y="68" font-size="12" fill="#94A3B8">Database: fsd28_content_workflow · 6 Top-Level Collections · 3 Embedded Subdocuments · Post-Publication Immutability Enforced</text>
+<rect x="1075" y="31" width="320" height="42" rx="8" fill="#1E293B" stroke="#334155"/>
+<line x1="1090" y1="45" x2="1125" y2="45" stroke="#14B8A6" stroke-width="2.2"/>
+<text x="1133" y="49" font-size="10.5" fill="#E2E8F0">Solid: Embedded Subdocument</text>
+<line x1="1090" y1="63" x2="1125" y2="63" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="1133" y="67" font-size="10.5" fill="#E2E8F0">Dashed: Cross-Collection Ref</text>
+<path d="M 385.0 188.6 L 465.0 188.6 L 465.0 200.8 L 545.0 200.8" fill="none" stroke="#475569" stroke-width="1.7" stroke-dasharray="6,4"/>
+<line x1="391" y1="182.6" x2="391" y2="194.6" stroke="#475569" stroke-width="1.8"/><line x1="395" y1="182.6" x2="395" y2="194.6" stroke="#475569" stroke-width="1.8"/>
+<path d="M 533 200.8 L 545 194.8 M 533 200.8 L 545 206.8" stroke="#475569" stroke-width="1.6" fill="none"/><circle cx="530" cy="200.8" r="3.5" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+<rect x="389.6" y="155" width="150.8" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="465" y="168.5" text-anchor="middle" font-size="9.8" font-weight="600" fill="#334155">1:M · author (immutable)</text>
+<path d="M 385.0 280.3 L 465.0 280.3 L 465.0 359.7 L 545.0 359.7" fill="none" stroke="#475569" stroke-width="1.7" stroke-dasharray="6,4"/>
+<circle cx="397" cy="280.3" r="4" fill="#F8FAFC" stroke="#475569" stroke-width="1.6"/><line x1="390" y1="274.3" x2="390" y2="286.3" stroke="#475569" stroke-width="1.8"/>
+<path d="M 533 359.70000000000005 L 545 353.70000000000005 M 533 359.70000000000005 L 545 365.70000000000005" stroke="#475569" stroke-width="1.6" fill="none"/><circle cx="530" cy="359.70000000000005" r="3.5" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+<rect x="363.9" y="310" width="202.1" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="465" y="323.5" text-anchor="middle" font-size="9.8" font-weight="600" fill="#334155">0..1:M · publishedBy / rejectedBy</text>
+<path d="M 160.6 372.0 L 160.6 445.0" fill="none" stroke="#475569" stroke-width="1.7" stroke-dasharray="6,4"/>
+<line x1="154.60000000000002" y1="378" x2="166.60000000000002" y2="378" stroke="#475569" stroke-width="1.8"/><line x1="154.60000000000002" y1="382" x2="166.60000000000002" y2="382" stroke="#475569" stroke-width="1.8"/>
+<path d="M 160.60000000000002 433 L 154.60000000000002 445 M 160.60000000000002 433 L 166.60000000000002 445" stroke="#475569" stroke-width="1.6" fill="none"/><circle cx="160.60000000000002" cy="430" r="3.5" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+<rect x="82.4" y="398.5" width="156.5" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="160.60000000000002" y="412.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#334155">1:M · userId (logout TTL)</text>
+<path d="M 55.0 319.6 L 24.0 319.6 L 24.0 731.5 L 55.0 731.5" fill="none" stroke="#475569" stroke-width="1.7" stroke-dasharray="6,4"/>
+<circle cx="43" cy="319.6" r="4" fill="#F8FAFC" stroke="#475569" stroke-width="1.6"/><line x1="50" y1="313.6" x2="50" y2="325.6" stroke="#475569" stroke-width="1.8"/>
+<path d="M 43 731.5 L 55 725.5 M 43 731.5 L 55 737.5" stroke="#475569" stroke-width="1.6" fill="none"/><circle cx="40" cy="731.5" r="3.5" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+<rect x="42.2" y="630" width="99.5" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="92" y="643.5" text-anchor="middle" font-size="9.8" font-weight="600" fill="#334155">1:1 · updatedBy</text>
+<path d="M 960.0 182.6 L 1022.0 182.6 L 1022.0 157.0 L 1085.0 157.0" fill="none" stroke="#0F766E" stroke-width="1.7"/>
+<line x1="966" y1="176.64" x2="966" y2="188.64" stroke="#0F766E" stroke-width="1.8"/><line x1="970" y1="176.64" x2="970" y2="188.64" stroke="#0F766E" stroke-width="1.8"/>
+<line x1="1079" y1="151.0" x2="1079" y2="163.0" stroke="#0F766E" stroke-width="1.8"/><line x1="1075" y1="151.0" x2="1075" y2="163.0" stroke="#0F766E" stroke-width="1.8"/>
+<rect x="972.2" y="145" width="99.5" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1022" y="158.5" text-anchor="middle" font-size="9.8" font-weight="600" fill="#334155">1:1 · authorRef</text>
+<path d="M 960.0 314.3 L 1022.0 314.3 L 1022.0 316.0 L 1085.0 316.0" fill="none" stroke="#0F766E" stroke-width="1.7"/>
+<line x1="966" y1="308.3" x2="966" y2="320.3" stroke="#0F766E" stroke-width="1.8"/><line x1="970" y1="308.3" x2="970" y2="320.3" stroke="#0F766E" stroke-width="1.8"/>
+<circle cx="1073" cy="316.0" r="4" fill="#F8FAFC" stroke="#0F766E" stroke-width="1.6"/><line x1="1080" y1="310.0" x2="1080" y2="322.0" stroke="#0F766E" stroke-width="1.8"/>
+<rect x="972.2" y="305" width="99.5" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1022" y="318.5" text-anchor="middle" font-size="9.8" font-weight="600" fill="#334155">0..1 · decision</text>
+<path d="M 960.0 464.1 L 1022.0 464.1 L 1022.0 515.0 L 1085.0 515.0" fill="none" stroke="#0F766E" stroke-width="1.7"/>
+<line x1="966" y1="458.12" x2="966" y2="470.12" stroke="#0F766E" stroke-width="1.8"/><line x1="970" y1="458.12" x2="970" y2="470.12" stroke="#0F766E" stroke-width="1.8"/>
+<path d="M 1073 515.0 L 1085 509.0 M 1073 515.0 L 1085 521.0" stroke="#0F766E" stroke-width="1.6" fill="none"/><circle cx="1070" cy="515.0" r="3.5" fill="#F8FAFC" stroke="#0F766E" stroke-width="1.5"/>
+<rect x="972.2" y="485" width="99.5" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1022" y="498.5" text-anchor="middle" font-size="9.8" font-weight="600" fill="#334155">1:M · history[]</text>
+<path d="M 695.8 665.0 L 694.4 564.0" fill="none" stroke="#475569" stroke-width="1.7" stroke-dasharray="6,4"/>
+<line x1="689.75" y1="659" x2="689.75" y2="671" stroke="#475569" stroke-width="1.8"/><line x1="685.75" y1="659" x2="685.75" y2="671" stroke="#475569" stroke-width="1.8"/>
+<path d="M 706.4 564 L 694.4 558 M 706.4 564 L 694.4 570" stroke="#475569" stroke-width="1.6" fill="none"/><circle cx="709.4" cy="564" r="3.5" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+<rect x="614.6" y="604.5" width="162.2" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="695.75" y="618.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#334155">1:M · $inc seq → contentNo</text>
+<path d="M 910.2 564.0 L 910.2 620.0 L 1075.0 620.0 L 1075.0 665.0" fill="none" stroke="#475569" stroke-width="1.7" stroke-dasharray="6,4"/>
+<line x1="904.2" y1="570" x2="916.2" y2="570" stroke="#475569" stroke-width="1.8"/><line x1="904.2" y1="574" x2="916.2" y2="574" stroke="#475569" stroke-width="1.8"/>
+<path d="M 1075.0 653 L 1069.0 665 M 1075.0 653 L 1081.0 665" stroke="#475569" stroke-width="1.6" fill="none"/><circle cx="1075.0" cy="650" r="3.5" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+<rect x="913.9" y="610" width="162.2" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="995" y="623.5" text-anchor="middle" font-size="9.8" font-weight="600" fill="#334155">1:M · entityId = contentNo</text>
+<path d="M 335.5 372.0 L 335.5 410.0 L 435.0 410.0 L 435.0 912.0 L 1185.0 912.0 L 1185.0 879.0" fill="none" stroke="#475569" stroke-width="1.7" stroke-dasharray="6,4"/>
+<circle cx="335.5" cy="384" r="4" fill="#F8FAFC" stroke="#475569" stroke-width="1.6"/><line x1="329.5" y1="377" x2="341.5" y2="377" stroke="#475569" stroke-width="1.8"/>
+<path d="M 1185.0 891 L 1179.0 879 M 1185.0 891 L 1191.0 879" stroke="#475569" stroke-width="1.6" fill="none"/><circle cx="1185.0" cy="894" r="3.5" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+<rect x="649.8" y="902" width="270.5" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="785" y="915.5" text-anchor="middle" font-size="9.8" font-weight="600" fill="#334155">0..1:M · actor.userId (AUTH / USER / CONTENT)</text>
+<g id="entity-USERS">
+<rect x="57" y="113" width="330" height="262" rx="10" fill="#0F172A" opacity="0.06"/>
+<rect x="55" y="110" width="330" height="262" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
+<path d="M 55 120 Q 55 110 65 110 L 375 110 Q 385 110 385 120 L 385 148 L 55 148 Z" fill="#1E3A8A"/>
+<text x="67" y="127" font-size="13.5" font-weight="700" fill="#FFFFFF">USERS</text>
+<text x="67" y="141" font-size="10" font-weight="500" fill="#BFDBFE">collection: users</text>
+<line x1="55" y1="148" x2="385" y2="148" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="67" y="164" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">ObjectId</text>
+<text x="131" y="164" font-size="11.2" font-weight="600" fill="#0F172A">_id</text>
+<rect x="351" y="152" width="24" height="16" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/><text x="363" y="163.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<rect x="56" y="172" width="328" height="24" fill="#F8FAFC"/>
+<line x1="55" y1="172" x2="385" y2="172" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="67" y="188" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">string</text>
+<text x="131" y="188" font-size="11.2" font-weight="600" fill="#0F172A">name</text>
+<text x="375" y="187.5" text-anchor="end" font-size="9.5" fill="#64748B">2-100 chars</text>
+<line x1="55" y1="196" x2="385" y2="196" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="67" y="212" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">string</text>
+<text x="131" y="212" font-size="11.2" font-weight="600" fill="#0F172A">email</text>
+<rect x="351" y="200" width="24" height="16" rx="4" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/><text x="363" y="211.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6D28D9">UK</text>
+<text x="343" y="211.5" text-anchor="end" font-size="9.5" fill="#64748B">unique, lowercase</text>
+<rect x="56" y="220" width="328" height="24" fill="#F8FAFC"/>
+<line x1="55" y1="220" x2="385" y2="220" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="67" y="236" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">string</text>
+<text x="131" y="236" font-size="11.2" font-weight="600" fill="#0F172A">password</text>
+<text x="375" y="235.5" text-anchor="end" font-size="9.5" fill="#64748B">bcrypt, select:false</text>
+<line x1="55" y1="244" x2="385" y2="244" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="67" y="260" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">string</text>
+<text x="131" y="260" font-size="11.2" font-weight="600" fill="#0F172A">role</text>
+<text x="375" y="259.5" text-anchor="end" font-size="9.5" fill="#64748B">AUTHOR | EDITOR (immutable)</text>
+<rect x="56" y="268" width="328" height="24" fill="#F8FAFC"/>
+<line x1="55" y1="268" x2="385" y2="268" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="67" y="284" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">bool</text>
+<text x="131" y="284" font-size="11.2" font-weight="600" fill="#0F172A">active</text>
+<text x="375" y="283.5" text-anchor="end" font-size="9.5" fill="#64748B">default true</text>
+<line x1="55" y1="292" x2="385" y2="292" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="67" y="308" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">date</text>
+<text x="131" y="308" font-size="11.2" font-weight="600" fill="#0F172A">lastLoginAt</text>
+<text x="375" y="307.5" text-anchor="end" font-size="9.5" fill="#64748B">nullable</text>
+<rect x="56" y="316" width="328" height="24" fill="#F8FAFC"/>
+<line x1="55" y1="316" x2="385" y2="316" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="67" y="332" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">date</text>
+<text x="131" y="332" font-size="11.2" font-weight="600" fill="#0F172A">createdAt / updatedAt</text>
+<text x="375" y="331.5" text-anchor="end" font-size="9.5" fill="#64748B">timestamps</text>
+<line x1="55" y1="340" x2="385" y2="340" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="67" y="356" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">long</text>
+<text x="131" y="356" font-size="11.2" font-weight="600" fill="#0F172A">version</text>
+<text x="375" y="355.5" text-anchor="end" font-size="9.5" fill="#64748B">versionKey</text>
+</g>
+<g id="entity-CONTENTS">
+<rect x="547" y="113" width="415" height="454" rx="10" fill="#0F172A" opacity="0.06"/>
+<rect x="545" y="110" width="415" height="454" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
+<path d="M 545 120 Q 545 110 555 110 L 950 110 Q 960 110 960 120 L 960 148 L 545 148 Z" fill="#1E3A8A"/>
+<text x="557" y="127" font-size="13.5" font-weight="700" fill="#FFFFFF">CONTENTS</text>
+<text x="557" y="141" font-size="10" font-weight="500" fill="#BFDBFE">collection: contents (immutable when PUBLISHED)</text>
+<line x1="545" y1="148" x2="960" y2="148" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="557" y="164" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">ObjectId</text>
+<text x="621" y="164" font-size="11.2" font-weight="600" fill="#0F172A">_id</text>
+<rect x="926" y="152" width="24" height="16" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/><text x="938" y="163.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<rect x="546" y="172" width="413" height="24" fill="#F8FAFC"/>
+<line x1="545" y1="172" x2="960" y2="172" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="557" y="188" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">string</text>
+<text x="621" y="188" font-size="11.2" font-weight="600" fill="#0F172A">contentNo</text>
+<rect x="926" y="176" width="24" height="16" rx="4" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/><text x="938" y="187.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6D28D9">UK</text>
+<text x="918" y="187.5" text-anchor="end" font-size="9.5" fill="#64748B">PUB-YYYY-000001 (immutable)</text>
+<line x1="545" y1="196" x2="960" y2="196" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="557" y="212" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">string</text>
+<text x="621" y="212" font-size="11.2" font-weight="600" fill="#0F172A">title</text>
+<text x="950" y="211.5" text-anchor="end" font-size="9.5" fill="#64748B">3-200 chars</text>
+<rect x="546" y="220" width="413" height="24" fill="#F8FAFC"/>
+<line x1="545" y1="220" x2="960" y2="220" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="557" y="236" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">string</text>
+<text x="621" y="236" font-size="11.2" font-weight="600" fill="#0F172A">body</text>
+<text x="950" y="235.5" text-anchor="end" font-size="9.5" fill="#64748B">10-50,000 chars</text>
+<line x1="545" y1="244" x2="960" y2="244" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="557" y="260" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">ObjectId</text>
+<text x="621" y="260" font-size="11.2" font-weight="600" fill="#0F172A">author</text>
+<rect x="926" y="248" width="24" height="16" rx="4" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="938" y="259.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<text x="918" y="259.5" text-anchor="end" font-size="9.5" fill="#64748B">users._id (immutable)</text>
+<rect x="546" y="268" width="413" height="24" fill="#F8FAFC"/>
+<line x1="545" y1="268" x2="960" y2="268" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="557" y="284" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">object</text>
+<text x="621" y="284" font-size="11.2" font-weight="600" fill="#0F172A">authorRef</text>
+<rect x="926" y="272" width="24" height="16" rx="4" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="938" y="283.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<text x="918" y="283.5" text-anchor="end" font-size="9.5" fill="#64748B">embedded user_ref</text>
+<line x1="545" y1="292" x2="960" y2="292" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="557" y="308" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">string</text>
+<text x="621" y="308" font-size="11.2" font-weight="600" fill="#0F172A">status</text>
+<text x="950" y="307.5" text-anchor="end" font-size="9.5" fill="#64748B">DRAFT|SUBMITTED|PUBLISHED|REJECTED</text>
+<rect x="546" y="316" width="413" height="24" fill="#F8FAFC"/>
+<line x1="545" y1="316" x2="960" y2="316" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="557" y="332" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">string</text>
+<text x="621" y="332" font-size="11.2" font-weight="600" fill="#0F172A">rejectionReason</text>
+<text x="950" y="331.5" text-anchor="end" font-size="9.5" fill="#64748B">max 1000 chars</text>
+<line x1="545" y1="340" x2="960" y2="340" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="557" y="356" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">object</text>
+<text x="621" y="356" font-size="11.2" font-weight="600" fill="#0F172A">decision</text>
+<text x="950" y="355.5" text-anchor="end" font-size="9.5" fill="#64748B">embedded content_decision</text>
+<rect x="546" y="364" width="413" height="24" fill="#F8FAFC"/>
+<line x1="545" y1="364" x2="960" y2="364" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="557" y="380" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">array</text>
+<text x="621" y="380" font-size="11.2" font-weight="600" fill="#0F172A">history[]</text>
+<text x="950" y="379.5" text-anchor="end" font-size="9.5" fill="#64748B">embedded content_history_entry</text>
+<line x1="545" y1="388" x2="960" y2="388" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="557" y="404" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">date</text>
+<text x="621" y="404" font-size="11.2" font-weight="600" fill="#0F172A">submittedAt</text>
+<text x="950" y="403.5" text-anchor="end" font-size="9.5" fill="#64748B">nullable</text>
+<rect x="546" y="412" width="413" height="24" fill="#F8FAFC"/>
+<line x1="545" y1="412" x2="960" y2="412" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="557" y="428" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">date</text>
+<text x="621" y="428" font-size="11.2" font-weight="600" fill="#0F172A">publishedAt</text>
+<text x="950" y="427.5" text-anchor="end" font-size="9.5" fill="#64748B">nullable</text>
+<line x1="545" y1="436" x2="960" y2="436" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="557" y="452" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">ObjectId</text>
+<text x="621" y="452" font-size="11.2" font-weight="600" fill="#0F172A">publishedBy</text>
+<rect x="926" y="440" width="24" height="16" rx="4" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="938" y="451.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<text x="918" y="451.5" text-anchor="end" font-size="9.5" fill="#64748B">users._id, nullable</text>
+<rect x="546" y="460" width="413" height="24" fill="#F8FAFC"/>
+<line x1="545" y1="460" x2="960" y2="460" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="557" y="476" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">date</text>
+<text x="621" y="476" font-size="11.2" font-weight="600" fill="#0F172A">rejectedAt</text>
+<text x="950" y="475.5" text-anchor="end" font-size="9.5" fill="#64748B">nullable</text>
+<line x1="545" y1="484" x2="960" y2="484" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="557" y="500" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">ObjectId</text>
+<text x="621" y="500" font-size="11.2" font-weight="600" fill="#0F172A">rejectedBy</text>
+<rect x="926" y="488" width="24" height="16" rx="4" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="938" y="499.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<text x="918" y="499.5" text-anchor="end" font-size="9.5" fill="#64748B">users._id, nullable</text>
+<rect x="546" y="508" width="413" height="24" fill="#F8FAFC"/>
+<line x1="545" y1="508" x2="960" y2="508" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="557" y="524" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">date</text>
+<text x="621" y="524" font-size="11.2" font-weight="600" fill="#0F172A">createdAt / updatedAt</text>
+<text x="950" y="523.5" text-anchor="end" font-size="9.5" fill="#64748B">timestamps</text>
+<line x1="545" y1="532" x2="960" y2="532" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="557" y="548" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">long</text>
+<text x="621" y="548" font-size="11.2" font-weight="600" fill="#0F172A">version</text>
+<text x="950" y="547.5" text-anchor="end" font-size="9.5" fill="#64748B">versionKey</text>
+</g>
+<g id="entity-USER_REF">
+<rect x="1087" y="113" width="320" height="94" rx="10" fill="#0F172A" opacity="0.06"/>
+<rect x="1085" y="110" width="320" height="94" rx="10" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.5"/>
+<path d="M 1085 120 Q 1085 110 1095 110 L 1395 110 Q 1405 110 1405 120 L 1405 148 L 1085 148 Z" fill="#0F766E"/>
+<text x="1097" y="127" font-size="13.5" font-weight="700" fill="#FFFFFF">user_ref</text>
+<text x="1097" y="141" font-size="10" font-weight="500" fill="#CCFBF1">embedded in contents.authorRef</text>
+<line x1="1085" y1="148" x2="1405" y2="148" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="1097" y="164" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">ObjectId</text>
+<text x="1161" y="164" font-size="11.2" font-weight="600" fill="#0F172A">userId</text>
+<rect x="1371" y="152" width="24" height="16" rx="4" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="1383" y="163.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<text x="1363" y="163.5" text-anchor="end" font-size="9.5" fill="#64748B">users._id</text>
+<rect x="1086" y="172" width="318" height="24" fill="#F8FAFC"/>
+<line x1="1085" y1="172" x2="1405" y2="172" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="1097" y="188" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">string</text>
+<text x="1161" y="188" font-size="11.2" font-weight="600" fill="#0F172A">name</text>
+<text x="1395" y="187.5" text-anchor="end" font-size="9.5" fill="#64748B">extended ref copy</text>
+</g>
+<g id="entity-CONTENT_DECISION">
+<rect x="1087" y="248" width="320" height="142" rx="10" fill="#0F172A" opacity="0.06"/>
+<rect x="1085" y="245" width="320" height="142" rx="10" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.5"/>
+<path d="M 1085 255 Q 1085 245 1095 245 L 1395 245 Q 1405 245 1405 255 L 1405 283 L 1085 283 Z" fill="#0F766E"/>
+<text x="1097" y="262" font-size="13.5" font-weight="700" fill="#FFFFFF">content_decision</text>
+<text x="1097" y="276" font-size="10" font-weight="500" fill="#CCFBF1">embedded in contents.decision</text>
+<line x1="1085" y1="283" x2="1405" y2="283" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="1097" y="299" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">string</text>
+<text x="1161" y="299" font-size="11.2" font-weight="600" fill="#0F172A">outcome</text>
+<text x="1395" y="298.5" text-anchor="end" font-size="9.5" fill="#64748B">PUBLISHED | REJECTED</text>
+<rect x="1086" y="307" width="318" height="24" fill="#F8FAFC"/>
+<line x1="1085" y1="307" x2="1405" y2="307" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="1097" y="323" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">object</text>
+<text x="1161" y="323" font-size="11.2" font-weight="600" fill="#0F172A">by</text>
+<rect x="1371" y="311" width="24" height="16" rx="4" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="1383" y="322.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<text x="1363" y="322.5" text-anchor="end" font-size="9.5" fill="#64748B">{ userId, name, role }</text>
+<line x1="1085" y1="331" x2="1405" y2="331" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="1097" y="347" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">string</text>
+<text x="1161" y="347" font-size="11.2" font-weight="600" fill="#0F172A">reason</text>
+<text x="1395" y="346.5" text-anchor="end" font-size="9.5" fill="#64748B">feedback if rejected</text>
+<rect x="1086" y="355" width="318" height="24" fill="#F8FAFC"/>
+<line x1="1085" y1="355" x2="1405" y2="355" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="1097" y="371" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">date</text>
+<text x="1161" y="371" font-size="11.2" font-weight="600" fill="#0F172A">at</text>
+<text x="1395" y="370.5" text-anchor="end" font-size="9.5" fill="#64748B">decision timestamp</text>
+</g>
+<g id="entity-CONTENT_HISTORY">
+<rect x="1087" y="423" width="320" height="190" rx="10" fill="#0F172A" opacity="0.06"/>
+<rect x="1085" y="420" width="320" height="190" rx="10" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.5"/>
+<path d="M 1085 430 Q 1085 420 1095 420 L 1395 420 Q 1405 420 1405 430 L 1405 458 L 1085 458 Z" fill="#0F766E"/>
+<text x="1097" y="437" font-size="13.5" font-weight="700" fill="#FFFFFF">content_history_entry</text>
+<text x="1097" y="451" font-size="10" font-weight="500" fill="#CCFBF1">embedded array in contents.history[]</text>
+<line x1="1085" y1="458" x2="1405" y2="458" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="1097" y="474" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">string</text>
+<text x="1161" y="474" font-size="11.2" font-weight="600" fill="#0F172A">action</text>
+<text x="1395" y="473.5" text-anchor="end" font-size="9.5" fill="#64748B">CREATED..PUBLISHED|REJECTED</text>
+<rect x="1086" y="482" width="318" height="24" fill="#F8FAFC"/>
+<line x1="1085" y1="482" x2="1405" y2="482" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="1097" y="498" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">string</text>
+<text x="1161" y="498" font-size="11.2" font-weight="600" fill="#0F172A">fromStatus</text>
+<text x="1395" y="497.5" text-anchor="end" font-size="9.5" fill="#64748B">previous status</text>
+<line x1="1085" y1="506" x2="1405" y2="506" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="1097" y="522" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">string</text>
+<text x="1161" y="522" font-size="11.2" font-weight="600" fill="#0F172A">toStatus</text>
+<text x="1395" y="521.5" text-anchor="end" font-size="9.5" fill="#64748B">next status</text>
+<rect x="1086" y="530" width="318" height="24" fill="#F8FAFC"/>
+<line x1="1085" y1="530" x2="1405" y2="530" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="1097" y="546" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">object</text>
+<text x="1161" y="546" font-size="11.2" font-weight="600" fill="#0F172A">performedBy</text>
+<rect x="1371" y="534" width="24" height="16" rx="4" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="1383" y="545.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<text x="1363" y="545.5" text-anchor="end" font-size="9.5" fill="#64748B">{ userId, name, role }</text>
+<line x1="1085" y1="554" x2="1405" y2="554" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="1097" y="570" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">string</text>
+<text x="1161" y="570" font-size="11.2" font-weight="600" fill="#0F172A">remarks</text>
+<text x="1395" y="569.5" text-anchor="end" font-size="9.5" fill="#64748B">transition note</text>
+<rect x="1086" y="578" width="318" height="24" fill="#F8FAFC"/>
+<line x1="1085" y1="578" x2="1405" y2="578" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="1097" y="594" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">date</text>
+<text x="1161" y="594" font-size="11.2" font-weight="600" fill="#0F172A">at</text>
+<text x="1395" y="593.5" text-anchor="end" font-size="9.5" fill="#64748B">event timestamp</text>
+</g>
+<g id="entity-REVOKED_TOKENS">
+<rect x="57" y="448" width="330" height="166" rx="10" fill="#0F172A" opacity="0.06"/>
+<rect x="55" y="445" width="330" height="166" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
+<path d="M 55 455 Q 55 445 65 445 L 375 445 Q 385 445 385 455 L 385 483 L 55 483 Z" fill="#1E3A8A"/>
+<text x="67" y="462" font-size="13.5" font-weight="700" fill="#FFFFFF">REVOKED_TOKENS</text>
+<text x="67" y="476" font-size="10" font-weight="500" fill="#BFDBFE">collection: revoked_tokens (TTL index)</text>
+<line x1="55" y1="483" x2="385" y2="483" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="67" y="499" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">ObjectId</text>
+<text x="131" y="499" font-size="11.2" font-weight="600" fill="#0F172A">_id</text>
+<rect x="351" y="487" width="24" height="16" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/><text x="363" y="498.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<rect x="56" y="507" width="328" height="24" fill="#F8FAFC"/>
+<line x1="55" y1="507" x2="385" y2="507" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="67" y="523" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">string</text>
+<text x="131" y="523" font-size="11.2" font-weight="600" fill="#0F172A">jti</text>
+<rect x="351" y="511" width="24" height="16" rx="4" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/><text x="363" y="522.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6D28D9">UK</text>
+<text x="343" y="522.5" text-anchor="end" font-size="9.5" fill="#64748B">unique JWT ID</text>
+<line x1="55" y1="531" x2="385" y2="531" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="67" y="547" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">ObjectId</text>
+<text x="131" y="547" font-size="11.2" font-weight="600" fill="#0F172A">userId</text>
+<rect x="351" y="535" width="24" height="16" rx="4" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="363" y="546.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<text x="343" y="546.5" text-anchor="end" font-size="9.5" fill="#64748B">users._id</text>
+<rect x="56" y="555" width="328" height="24" fill="#F8FAFC"/>
+<line x1="55" y1="555" x2="385" y2="555" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="67" y="571" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">date</text>
+<text x="131" y="571" font-size="11.2" font-weight="600" fill="#0F172A">revokedAt</text>
+<text x="375" y="570.5" text-anchor="end" font-size="9.5" fill="#64748B">logout timestamp</text>
+<line x1="55" y1="579" x2="385" y2="579" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="67" y="595" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">date</text>
+<text x="131" y="595" font-size="11.2" font-weight="600" fill="#0F172A">expiresAt</text>
+<text x="375" y="594.5" text-anchor="end" font-size="9.5" fill="#64748B">TTL expireAfterSeconds:0</text>
+</g>
+<g id="entity-WORKFLOW_CONFIG">
+<rect x="57" y="668" width="330" height="190" rx="10" fill="#0F172A" opacity="0.06"/>
+<rect x="55" y="665" width="330" height="190" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
+<path d="M 55 675 Q 55 665 65 665 L 375 665 Q 385 665 385 675 L 385 703 L 55 703 Z" fill="#1E3A8A"/>
+<text x="67" y="682" font-size="13.5" font-weight="700" fill="#FFFFFF">WORKFLOW_CONFIG</text>
+<text x="67" y="696" font-size="10" font-weight="500" fill="#BFDBFE">collection: workflow_config (singleton)</text>
+<line x1="55" y1="703" x2="385" y2="703" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="67" y="719" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">string</text>
+<text x="131" y="719" font-size="11.2" font-weight="600" fill="#0F172A">_id</text>
+<rect x="351" y="707" width="24" height="16" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/><text x="363" y="718.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<text x="343" y="718.5" text-anchor="end" font-size="9.5" fill="#64748B">PUBLISHING_WORKFLOW</text>
+<rect x="56" y="727" width="328" height="24" fill="#F8FAFC"/>
+<line x1="55" y1="727" x2="385" y2="727" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="67" y="743" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">int</text>
+<text x="131" y="743" font-size="11.2" font-weight="600" fill="#0F172A">maxDraftsPerAuthor</text>
+<text x="375" y="742.5" text-anchor="end" font-size="9.5" fill="#64748B">default 50</text>
+<line x1="55" y1="751" x2="385" y2="751" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="67" y="767" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">int</text>
+<text x="131" y="767" font-size="11.2" font-weight="600" fill="#0F172A">minRejectionReasonLength</text>
+<text x="375" y="766.5" text-anchor="end" font-size="9.5" fill="#64748B">default 3</text>
+<rect x="56" y="775" width="328" height="24" fill="#F8FAFC"/>
+<line x1="55" y1="775" x2="385" y2="775" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="67" y="791" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">object</text>
+<text x="131" y="791" font-size="11.2" font-weight="600" fill="#0F172A">updatedBy</text>
+<rect x="351" y="779" width="24" height="16" rx="4" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="363" y="790.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<text x="343" y="790.5" text-anchor="end" font-size="9.5" fill="#64748B">{ userId, name }</text>
+<line x1="55" y1="799" x2="385" y2="799" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="67" y="815" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">date</text>
+<text x="131" y="815" font-size="11.2" font-weight="600" fill="#0F172A">updatedAt</text>
+<text x="375" y="814.5" text-anchor="end" font-size="9.5" fill="#64748B">last update</text>
+<rect x="56" y="823" width="328" height="24" fill="#F8FAFC"/>
+<line x1="55" y1="823" x2="385" y2="823" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="67" y="839" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">long</text>
+<text x="131" y="839" font-size="11.2" font-weight="600" fill="#0F172A">version</text>
+<text x="375" y="838.5" text-anchor="end" font-size="9.5" fill="#64748B">versionKey</text>
+</g>
+<g id="entity-COUNTERS">
+<rect x="547" y="668" width="335" height="94" rx="10" fill="#0F172A" opacity="0.06"/>
+<rect x="545" y="665" width="335" height="94" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
+<path d="M 545 675 Q 545 665 555 665 L 870 665 Q 880 665 880 675 L 880 703 L 545 703 Z" fill="#1E3A8A"/>
+<text x="557" y="682" font-size="13.5" font-weight="700" fill="#FFFFFF">COUNTERS</text>
+<text x="557" y="696" font-size="10" font-weight="500" fill="#BFDBFE">collection: counters (atomic $inc)</text>
+<line x1="545" y1="703" x2="880" y2="703" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="557" y="719" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">string</text>
+<text x="621" y="719" font-size="11.2" font-weight="600" fill="#0F172A">_id</text>
+<rect x="846" y="707" width="24" height="16" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/><text x="858" y="718.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<text x="838" y="718.5" text-anchor="end" font-size="9.5" fill="#64748B">contentNo-YYYY</text>
+<rect x="546" y="727" width="333" height="24" fill="#F8FAFC"/>
+<line x1="545" y1="727" x2="880" y2="727" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="557" y="743" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">long</text>
+<text x="621" y="743" font-size="11.2" font-weight="600" fill="#0F172A">seq</text>
+<text x="870" y="742.5" text-anchor="end" font-size="9.5" fill="#64748B">last issued sequence</text>
+</g>
+<g id="entity-AUDIT_LOGS">
+<rect x="967" y="668" width="440" height="214" rx="10" fill="#0F172A" opacity="0.06"/>
+<rect x="965" y="665" width="440" height="214" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
+<path d="M 965 675 Q 965 665 975 665 L 1395 665 Q 1405 665 1405 675 L 1405 703 L 965 703 Z" fill="#1E3A8A"/>
+<text x="977" y="682" font-size="13.5" font-weight="700" fill="#FFFFFF">AUDIT_LOGS</text>
+<text x="977" y="696" font-size="10" font-weight="500" fill="#BFDBFE">collection: audit_logs (append-only, 403 edit/del)</text>
+<line x1="965" y1="703" x2="1405" y2="703" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="977" y="719" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">ObjectId</text>
+<text x="1041" y="719" font-size="11.2" font-weight="600" fill="#0F172A">_id</text>
+<rect x="1371" y="707" width="24" height="16" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/><text x="1383" y="718.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<rect x="966" y="727" width="438" height="24" fill="#F8FAFC"/>
+<line x1="965" y1="727" x2="1405" y2="727" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="977" y="743" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">string</text>
+<text x="1041" y="743" font-size="11.2" font-weight="600" fill="#0F172A">action</text>
+<text x="1395" y="742.5" text-anchor="end" font-size="9.5" fill="#64748B">LOGIN, CONTENT_PUBLISHED...</text>
+<line x1="965" y1="751" x2="1405" y2="751" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="977" y="767" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">object</text>
+<text x="1041" y="767" font-size="11.2" font-weight="600" fill="#0F172A">actor</text>
+<rect x="1371" y="755" width="24" height="16" rx="4" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="1383" y="766.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<text x="1363" y="766.5" text-anchor="end" font-size="9.5" fill="#64748B">{ userId, email, role }</text>
+<rect x="966" y="775" width="438" height="24" fill="#F8FAFC"/>
+<line x1="965" y1="775" x2="1405" y2="775" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="977" y="791" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">string</text>
+<text x="1041" y="791" font-size="11.2" font-weight="600" fill="#0F172A">entityType</text>
+<text x="1395" y="790.5" text-anchor="end" font-size="9.5" fill="#64748B">USER|CONTENT|AUTH|CONFIG</text>
+<line x1="965" y1="799" x2="1405" y2="799" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="977" y="815" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">string</text>
+<text x="1041" y="815" font-size="11.2" font-weight="600" fill="#0F172A">entityId</text>
+<text x="1395" y="814.5" text-anchor="end" font-size="9.5" fill="#64748B">contentNo | userId | config</text>
+<rect x="966" y="823" width="438" height="24" fill="#F8FAFC"/>
+<line x1="965" y1="823" x2="1405" y2="823" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="977" y="839" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">object</text>
+<text x="1041" y="839" font-size="11.2" font-weight="600" fill="#0F172A">details</text>
+<text x="1395" y="838.5" text-anchor="end" font-size="9.5" fill="#64748B">mixed metadata</text>
+<line x1="965" y1="847" x2="1405" y2="847" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="977" y="863" font-size="10.5" font-family="Consolas, monospace" fill="#64748B">date</text>
+<text x="1041" y="863" font-size="11.2" font-weight="600" fill="#0F172A">at</text>
+<text x="1395" y="862.5" text-anchor="end" font-size="9.5" fill="#64748B">indexed timestamp</text>
+</g>
+</svg>

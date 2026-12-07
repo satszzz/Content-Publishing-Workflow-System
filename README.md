@@ -99,6 +99,10 @@ Once an editor marks content as `PUBLISHED`:
 
 ## 8. Database Schema (MongoDB / Mongoose — 6 Collections)
 
+> See [collections-diagram.md](collections-diagram.md) and [collections-diagram.svg](collections-diagram.svg) for the full visual ER diagram, embedded subdocument definitions, and `mongosh` verification queries.
+
+![FSD-28 MongoDB Collections ERD](collections-diagram.svg)
+
 ### 1. `users` Collection (`User`)
 - `name`: `String` (required, 2–100 chars)
 - `email`: `String` (required, unique, lowercase, trimmed)
