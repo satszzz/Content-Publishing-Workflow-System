@@ -97,29 +97,43 @@ Once an editor marks content as `PUBLISHED`:
 
 ---
 
-## 8. Database Schema (MongoDB / Mongoose)
+## 8. Database Schema (MongoDB / Mongoose — 6 Collections)
 
-### `users` Collection (`User`)
+### 1. `users` Collection (`User`)
 - `name`: `String` (required, 2–100 chars)
 - `email`: `String` (required, unique, lowercase, trimmed)
 - `password`: `String` (required, min 6 chars, bcrypt-hashed, `select: false`)
 - `role`: `String` (`'AUTHOR' | 'EDITOR'`, default `'AUTHOR'`, `immutable: true`)
-- `createdAt`, `updatedAt`: `Date` (Mongoose timestamps)
+- `active`: `Boolean` (default `true`)
+- `lastLoginAt`: `Date` (nullable)
+- `createdAt`, `updatedAt`: `Date` (Mongoose timestamps), `version`: `Number`
 
-### `contents` Collection (`Content`)
+### 2. `contents` Collection (`Content`)
+- `contentNo`: `String` (unique sequential ID e.g. `PUB-2026-000001`, `immutable: true`)
 - `title`: `String` (required, 3–200 chars)
 - `body`: `String` (required, 10–50,000 chars)
 - `author`: `ObjectId` ref `User` (required, indexed, `immutable: true`)
+- `authorRef`: Embedded extended reference `{ userId, name }`
 - `status`: `String` (`'DRAFT' | 'SUBMITTED' | 'PUBLISHED' | 'REJECTED'`, default `'DRAFT'`, indexed)
 - `rejectionReason`: `String` (default `''`, max 1000 chars)
-- `submittedAt`: `Date` (nullable)
-- `publishedAt`: `Date` (nullable)
-- `publishedBy`: `ObjectId` ref `User` (nullable)
-- `rejectedAt`: `Date` (nullable)
-- `rejectedBy`: `ObjectId` ref `User` (nullable)
-- `createdAt`, `updatedAt`: `Date` (Mongoose timestamps)
+- `decision`: Embedded `{ outcome, by: { userId, name, role }, reason, at }` (nullable)
+- `history`: Embedded array of `{ action, fromStatus, toStatus, performedBy: { userId, name, role }, remarks, at }`
+- `submittedAt`, `publishedAt`, `publishedBy`, `rejectedAt`, `rejectedBy`
+- `createdAt`, `updatedAt`: `Date` (Mongoose timestamps), `version`: `Number`
 
-Indexes: `{ author: 1, status: 1, updatedAt: -1 }`, `{ status: 1, submittedAt: -1 }`.
+### 3. `counters` Collection (`Counter`)
+- `_id`: `String` (e.g. `contentNo-2026`), `seq`: `Number` — atomic `$inc` sequence generator.
+
+### 4. `audit_logs` Collection (`AuditLog`)
+- Append-only security & workflow log (`action`, `actor { userId, email, role }`, `entityType`, `entityId`, `details`, `at`). Mutations and deletions are blocked via Mongoose pre-hooks (`403`).
+
+### 5. `revoked_tokens` Collection (`RevokedToken`)
+- `jti` (unique JWT ID), `userId`, `revokedAt`, `expiresAt` with a MongoDB **TTL index** (`expireAfterSeconds: 0`) so logged-out JWTs are rejected immediately and auto-purged on expiry.
+
+### 6. `workflow_config` Collection (`WorkflowConfig`)
+- Singleton (`_id: 'PUBLISHING_WORKFLOW'`) holding `maxDraftsPerAuthor`, `minRejectionReasonLength`, `updatedBy { userId, name }`, `updatedAt`.
+
+Indexes: `{ author: 1, status: 1, updatedAt: -1 }`, `{ status: 1, submittedAt: -1 }`, `{ entityType: 1, entityId: 1, at: -1 }`, and TTL `{ expiresAt: 1 }`.
 
 ---
 
@@ -135,6 +149,7 @@ Base URL: `/api`
 | --- | --- | --- | --- |
 | `POST` | `/api/auth/register` | Public | Register `AUTHOR` (default) or `EDITOR` (requires `editorInviteCode`) |
 | `POST` | `/api/auth/login` | Public | Authenticate user and return JWT + user profile |
+| `POST` | `/api/auth/logout` | Authenticated | Revoke current JWT `jti` in `revoked_tokens` |
 | `GET` | `/api/auth/me` | Authenticated | Return current user profile from MongoDB |
 
 ### Author Content APIs
@@ -154,6 +169,9 @@ Base URL: `/api`
 | `GET` | `/api/editor/content` | `EDITOR` | List all `SUBMITTED`, `PUBLISHED`, `REJECTED` items (`?status=`) |
 | `PATCH` | `/api/editor/content/:id/publish` | `EDITOR` | Publish `SUBMITTED` content & lock permanently (`403` if already `PUBLISHED`) |
 | `PATCH` | `/api/editor/content/:id/reject` | `EDITOR` | Reject `SUBMITTED` content with `rejectionReason` (`403` if `PUBLISHED`) |
+| `GET` | `/api/editor/audit-logs` | `EDITOR` | Retrieve append-only audit trail (`?entityType=`) |
+| `GET` | `/api/editor/config` | `EDITOR` | Retrieve `workflow_config` rules |
+| `PUT` | `/api/editor/config` | `EDITOR` | Update `workflow_config` rules (`maxDraftsPerAuthor`, `minRejectionReasonLength`) |
 
 ---
 

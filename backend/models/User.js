@@ -34,9 +34,18 @@ const userSchema = new mongoose.Schema(
       default: ROLES.AUTHOR,
       immutable: true,
     },
+    active: {
+      type: Boolean,
+      default: true,
+    },
+    lastLoginAt: {
+      type: Date,
+      default: null,
+    },
   },
   {
     timestamps: true,
+    versionKey: 'version',
   }
 );
 
@@ -60,6 +69,8 @@ userSchema.methods.toSafeJSON = function toSafeJSON() {
     name: this.name,
     email: this.email,
     role: this.role,
+    active: this.active,
+    lastLoginAt: this.lastLoginAt,
     createdAt: this.createdAt,
     updatedAt: this.updatedAt,
   };

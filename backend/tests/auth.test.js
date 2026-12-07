@@ -137,4 +137,30 @@ describe('Authentication & Role Assignment Security', () => {
     expect(meRes.status).toBe(200);
     expect(meRes.body.user.email).toBe('carol@example.com');
   });
+
+  test('POST /api/auth/logout - revokes JWT token in revoked_tokens and blocks reuse', async () => {
+    await request(app).post('/api/auth/register').send({
+      name: 'Logout Tester',
+      email: 'logout@example.com',
+      password: 'password123',
+    });
+
+    const loginRes = await request(app).post('/api/auth/login').send({
+      email: 'logout@example.com',
+      password: 'password123',
+    });
+    expect(loginRes.status).toBe(200);
+    expect(loginRes.body.user.lastLoginAt).toBeTruthy();
+
+    const token = loginRes.body.token;
+    const logoutRes = await request(app)
+      .post('/api/auth/logout')
+      .set('Authorization', `Bearer ${token}`);
+    expect(logoutRes.status).toBe(200);
+
+    const reuseRes = await request(app)
+      .get('/api/auth/me')
+      .set('Authorization', `Bearer ${token}`);
+    expect(reuseRes.status).toBe(401);
+  });
 });

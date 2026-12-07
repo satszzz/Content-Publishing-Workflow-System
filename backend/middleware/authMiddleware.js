@@ -1,5 +1,6 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const RevokedToken = require('../models/RevokedToken');
 const { config } = require('../config/env');
 const AppError = require('../utils/AppError');
 
@@ -22,12 +23,24 @@ async function protect(req, res, next) {
       return next(new AppError('Invalid or expired authentication token.', 401));
     }
 
+    if (decoded.jti) {
+      const revoked = await RevokedToken.exists({ jti: decoded.jti });
+      if (revoked) {
+        return next(new AppError('Session has been logged out. Please sign in again.', 401));
+      }
+    }
+
     const user = await User.findById(decoded.id);
     if (!user) {
       return next(new AppError('User associated with this token no longer exists.', 401));
     }
 
+    if (user.active === false) {
+      return next(new AppError('Account is deactivated.', 403));
+    }
+
     req.user = user;
+    req.auth = decoded;
     return next();
   } catch (err) {
     return next(err);

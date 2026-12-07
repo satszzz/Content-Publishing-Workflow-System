@@ -2,7 +2,7 @@ const contentService = require('../services/contentService');
 
 async function createContent(req, res, next) {
   try {
-    const content = await contentService.createAuthorContent(req.user._id, req.body || {});
+    const content = await contentService.createAuthorContent(req.user, req.body || {});
     res.status(201).json({
       success: true,
       message: 'Content draft created successfully.',
@@ -44,7 +44,7 @@ async function updateContent(req, res, next) {
   try {
     const content = await contentService.updateAuthorContent(
       req.params.id,
-      req.user._id,
+      req.user,
       req.body || {}
     );
     res.status(200).json({
@@ -59,7 +59,7 @@ async function updateContent(req, res, next) {
 
 async function deleteContent(req, res, next) {
   try {
-    const result = await contentService.deleteAuthorContent(req.params.id, req.user._id);
+    const result = await contentService.deleteAuthorContent(req.params.id, req.user);
     res.status(200).json({
       success: true,
       message: 'Content deleted successfully.',
@@ -72,7 +72,7 @@ async function deleteContent(req, res, next) {
 
 async function submitContent(req, res, next) {
   try {
-    const content = await contentService.submitAuthorContent(req.params.id, req.user._id);
+    const content = await contentService.submitAuthorContent(req.params.id, req.user);
     res.status(200).json({
       success: true,
       message: 'Content submitted for editorial review.',

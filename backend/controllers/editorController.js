@@ -32,7 +32,7 @@ async function publishContent(req, res, next) {
   try {
     const content = await contentService.publishEditorContent(
       req.params.id,
-      req.user._id,
+      req.user,
       req.body || {}
     );
     res.status(200).json({
@@ -49,7 +49,7 @@ async function rejectContent(req, res, next) {
   try {
     const content = await contentService.rejectEditorContent(
       req.params.id,
-      req.user._id,
+      req.user,
       req.body || {}
     );
     res.status(200).json({
@@ -62,9 +62,53 @@ async function rejectContent(req, res, next) {
   }
 }
 
+async function getAuditLogs(req, res, next) {
+  try {
+    const logs = await contentService.getAuditLogs({
+      entityType: req.query.entityType,
+      action: req.query.action,
+      limit: req.query.limit,
+    });
+    res.status(200).json({
+      success: true,
+      items: logs,
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function getConfig(req, res, next) {
+  try {
+    const config = await contentService.getWorkflowConfig();
+    res.status(200).json({
+      success: true,
+      config,
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function updateConfig(req, res, next) {
+  try {
+    const config = await contentService.updateWorkflowConfig(req.user, req.body || {});
+    res.status(200).json({
+      success: true,
+      message: 'Workflow settings updated.',
+      config,
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
 module.exports = {
   getSubmissions,
   getEditorContent,
   publishContent,
   rejectContent,
+  getAuditLogs,
+  getConfig,
+  updateConfig,
 };

@@ -179,6 +179,11 @@ export default function MyContentPage() {
                 <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2.5">
+                      {item.contentNo && (
+                        <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-600">
+                          {item.contentNo}
+                        </span>
+                      )}
                       <Link
                         to={`/content/${item._id}`}
                         className="text-base font-semibold text-slate-900 hover:text-blue-600"

@@ -17,6 +17,7 @@ import EditorDashboardPage from './pages/EditorDashboardPage';
 import SubmissionReviewPage from './pages/SubmissionReviewPage';
 import PublishedContentPage from './pages/PublishedContentPage';
 import RejectedContentPage from './pages/RejectedContentPage';
+import AuditLogsPage from './pages/AuditLogsPage';
 
 export default function App() {
   return (
@@ -46,6 +47,7 @@ export default function App() {
                 <Route path="/editor/review/:id" element={<SubmissionReviewPage />} />
                 <Route path="/editor/published" element={<PublishedContentPage />} />
                 <Route path="/editor/rejected" element={<RejectedContentPage />} />
+                <Route path="/editor/audit-logs" element={<AuditLogsPage />} />
               </Route>
             </Route>
 

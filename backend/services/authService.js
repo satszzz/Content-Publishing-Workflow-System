@@ -1,15 +1,19 @@
 const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const RevokedToken = require('../models/RevokedToken');
 const { config } = require('../config/env');
 const { ROLES } = require('../utils/constants');
 const AppError = require('../utils/AppError');
+const { recordAudit } = require('./auditService');
 
 function signToken(user) {
+  const jti = crypto.randomUUID();
   return jwt.sign(
     {
       id: user._id.toString(),
       role: user.role,
+      jti,
     },
     config.jwtSecret,
     {
@@ -63,6 +67,14 @@ async function registerUser({ name, email, password, role, editorInviteCode }) {
     role: requestedRole,
   });
 
+  await recordAudit({
+    action: 'USER_REGISTERED',
+    actor: user,
+    entityType: 'USER',
+    entityId: user._id.toString(),
+    details: { role: user.role },
+  });
+
   const token = signToken(user);
   return {
     token,
@@ -79,13 +91,42 @@ async function loginUser({ email, password }) {
   const user = await User.findOne({ email: normalizedEmail }).select('+password');
 
   if (!user) {
+    await recordAudit({
+      action: 'LOGIN_FAILED',
+      actor: { email: normalizedEmail, role: 'SYSTEM' },
+      entityType: 'AUTH',
+      entityId: normalizedEmail,
+      details: { reason: 'User not found' },
+    });
     throw new AppError('Invalid email or password.', 401);
+  }
+
+  if (user.active === false) {
+    throw new AppError('Account is deactivated. Contact an administrator.', 403);
   }
 
   const isPasswordValid = await user.comparePassword(String(password));
   if (!isPasswordValid) {
+    await recordAudit({
+      action: 'LOGIN_FAILED',
+      actor: user,
+      entityType: 'AUTH',
+      entityId: user._id.toString(),
+      details: { reason: 'Invalid password' },
+    });
     throw new AppError('Invalid email or password.', 401);
   }
+
+  user.lastLoginAt = new Date();
+  await user.save();
+
+  await recordAudit({
+    action: 'LOGIN_SUCCESS',
+    actor: user,
+    entityType: 'AUTH',
+    entityId: user._id.toString(),
+    details: { role: user.role },
+  });
 
   const token = signToken(user);
   return {
@@ -94,7 +135,36 @@ async function loginUser({ email, password }) {
   };
 }
 
+async function logoutUser({ user, auth }) {
+  if (auth && auth.jti && auth.exp) {
+    const expiresAt = new Date(auth.exp * 1000);
+    await RevokedToken.findOneAndUpdate(
+      { jti: auth.jti },
+      {
+        $setOnInsert: {
+          jti: auth.jti,
+          userId: user._id,
+          revokedAt: new Date(),
+          expiresAt,
+        },
+      },
+      { upsert: true }
+    );
+  }
+
+  await recordAudit({
+    action: 'LOGOUT',
+    actor: user,
+    entityType: 'AUTH',
+    entityId: user._id.toString(),
+    details: { jti: auth?.jti || null },
+  });
+
+  return { loggedOut: true };
+}
+
 module.exports = {
   registerUser,
   loginUser,
+  logoutUser,
 };

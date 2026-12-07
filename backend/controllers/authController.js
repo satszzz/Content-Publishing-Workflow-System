@@ -26,6 +26,18 @@ async function login(req, res, next) {
   }
 }
 
+async function logout(req, res, next) {
+  try {
+    await authService.logoutUser({ user: req.user, auth: req.auth });
+    res.status(200).json({
+      success: true,
+      message: 'Logged out and session token revoked.',
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
 async function getMe(req, res, next) {
   try {
     res.status(200).json({
@@ -40,5 +52,6 @@ async function getMe(req, res, next) {
 module.exports = {
   register,
   login,
+  logout,
   getMe,
 };

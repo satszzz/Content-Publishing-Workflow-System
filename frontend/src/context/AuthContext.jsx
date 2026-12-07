@@ -1,7 +1,12 @@
 import { createContext, useCallback, useEffect, useState } from 'react';
 import { TOKEN_STORAGE_KEY } from '../utils/constants';
 import { setUnauthorizedHandler } from '../services/api';
-import { fetchCurrentUser, loginAccount, registerAccount } from '../services/authService';
+import {
+  fetchCurrentUser,
+  loginAccount,
+  logoutAccount,
+  registerAccount,
+} from '../services/authService';
 
 export const AuthContext = createContext(null);
 
@@ -9,17 +14,30 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  const logout = useCallback(() => {
+  const clearSession = useCallback(() => {
     localStorage.removeItem(TOKEN_STORAGE_KEY);
     setUser(null);
   }, []);
 
+  const logout = useCallback(async () => {
+    const token = localStorage.getItem(TOKEN_STORAGE_KEY);
+    try {
+      if (token) {
+        await logoutAccount();
+      }
+    } catch {
+      // Ignore network/expiry errors during client logout
+    } finally {
+      clearSession();
+    }
+  }, [clearSession]);
+
   useEffect(() => {
     setUnauthorizedHandler(() => {
-      logout();
+      clearSession();
     });
     return () => setUnauthorizedHandler(null);
-  }, [logout]);
+  }, [clearSession]);
 
   useEffect(() => {
     let isMounted = true;

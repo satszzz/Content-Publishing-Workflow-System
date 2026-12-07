@@ -12,6 +12,7 @@ import {
   X,
   ShieldCheck,
   PenTool,
+  ScrollText,
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { useToast } from '../hooks/useToast';
@@ -36,12 +37,13 @@ export default function DashboardLayout() {
     { to: '/editor/submissions', label: 'Submissions Queue', icon: ClipboardCheck },
     { to: '/editor/published', label: 'Published Content', icon: CheckCircle2 },
     { to: '/editor/rejected', label: 'Rejected Content', icon: XCircle },
+    { to: '/editor/audit-logs', label: 'Audit & Rules', icon: ScrollText },
   ];
 
   const navItems = isEditor ? editorNav : authorNav;
 
-  function handleLogout() {
-    logout();
+  async function handleLogout() {
+    await logout();
     toast.info('You have been logged out.');
     navigate('/login');
   }

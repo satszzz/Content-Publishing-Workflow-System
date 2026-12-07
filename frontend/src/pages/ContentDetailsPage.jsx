@@ -19,6 +19,7 @@ import { CONTENT_STATUS, ROLES } from '../utils/constants';
 import { extractErrorMessage, formatDateTime, countWords } from '../utils/formatters';
 import StatusBadge from '../components/StatusBadge';
 import ImmutabilityBanner from '../components/ImmutabilityBanner';
+import ContentTimeline from '../components/ContentTimeline';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ConfirmModal from '../components/ConfirmModal';
 import RejectModal from '../components/RejectModal';
@@ -216,6 +217,11 @@ export default function ContentDetailsPage() {
 
       <article className="rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-sm">
         <div className="flex flex-wrap items-center gap-3">
+          {content.contentNo && (
+            <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-semibold text-slate-600">
+              {content.contentNo}
+            </span>
+          )}
           <StatusBadge status={content.status} />
           <span className="text-xs text-slate-400">
             {countWords(content.body)} words
@@ -244,6 +250,8 @@ export default function ContentDetailsPage() {
           {content.body}
         </div>
       </article>
+
+      <ContentTimeline history={content.history} />
 
       <ConfirmModal
         isOpen={Boolean(confirmAction)}

@@ -20,3 +20,19 @@ export async function rejectContent(id, rejectionReason) {
   const { data } = await api.patch(`/editor/content/${id}/reject`, { rejectionReason });
   return data;
 }
+
+export async function getAuditLogs(entityType = '') {
+  const params = entityType && entityType !== 'ALL' ? { entityType } : {};
+  const { data } = await api.get('/editor/audit-logs', { params });
+  return data;
+}
+
+export async function getWorkflowConfig() {
+  const { data } = await api.get('/editor/config');
+  return data;
+}
+
+export async function updateWorkflowConfig(payload) {
+  const { data } = await api.put('/editor/config', payload);
+  return data;
+}

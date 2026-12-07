@@ -1,9 +1,109 @@
 const mongoose = require('mongoose');
-const { CONTENT_STATUS } = require('../utils/constants');
+const { CONTENT_STATUS, ROLES } = require('../utils/constants');
 const AppError = require('../utils/AppError');
+
+const userRefSchema = new mongoose.Schema(
+  {
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      default: null,
+    },
+    name: {
+      type: String,
+      default: '',
+    },
+  },
+  { _id: false }
+);
+
+const historyEntrySchema = new mongoose.Schema(
+  {
+    action: {
+      type: String,
+      enum: ['CREATED', 'EDITED', 'SUBMITTED', 'RESUBMITTED', 'PUBLISHED', 'REJECTED'],
+      required: true,
+    },
+    fromStatus: {
+      type: String,
+      default: null,
+    },
+    toStatus: {
+      type: String,
+      enum: Object.values(CONTENT_STATUS),
+      required: true,
+    },
+    performedBy: {
+      userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        default: null,
+      },
+      name: {
+        type: String,
+        default: '',
+      },
+      role: {
+        type: String,
+        enum: [ROLES.AUTHOR, ROLES.EDITOR, 'SYSTEM'],
+        default: 'SYSTEM',
+      },
+    },
+    remarks: {
+      type: String,
+      default: '',
+    },
+    at: {
+      type: Date,
+      default: Date.now,
+    },
+  },
+  { _id: false }
+);
+
+const decisionSchema = new mongoose.Schema(
+  {
+    outcome: {
+      type: String,
+      enum: ['PUBLISHED', 'REJECTED'],
+      required: true,
+    },
+    by: {
+      userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        required: true,
+      },
+      name: {
+        type: String,
+        required: true,
+      },
+      role: {
+        type: String,
+        enum: [ROLES.EDITOR],
+        default: ROLES.EDITOR,
+      },
+    },
+    reason: {
+      type: String,
+      default: '',
+    },
+    at: {
+      type: Date,
+      default: Date.now,
+    },
+  },
+  { _id: false }
+);
 
 const contentSchema = new mongoose.Schema(
   {
+    contentNo: {
+      type: String,
+      unique: true,
+      sparse: true,
+      immutable: true,
+    },
     title: {
       type: String,
       required: [true, 'Title is required.'],
@@ -25,6 +125,10 @@ const contentSchema = new mongoose.Schema(
       index: true,
       immutable: true,
     },
+    authorRef: {
+      type: userRefSchema,
+      default: null,
+    },
     status: {
       type: String,
       enum: {
@@ -39,6 +143,14 @@ const contentSchema = new mongoose.Schema(
       trim: true,
       maxlength: [1000, 'Rejection reason cannot exceed 1000 characters.'],
       default: '',
+    },
+    decision: {
+      type: decisionSchema,
+      default: null,
+    },
+    history: {
+      type: [historyEntrySchema],
+      default: [],
     },
     submittedAt: {
       type: Date,
@@ -65,6 +177,7 @@ const contentSchema = new mongoose.Schema(
   },
   {
     timestamps: true,
+    versionKey: 'version',
   }
 );
 

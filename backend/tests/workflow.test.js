@@ -6,6 +6,7 @@ const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
 const app = require('../app');
 const Content = require('../models/Content');
+const AuditLog = require('../models/AuditLog');
 const { connectDB, disconnectDB } = require('../config/db');
 const { setupTestDB, clearTestDB, teardownTestDB } = require('./setup');
 
@@ -254,6 +255,72 @@ describe('Content Workflow, Authorization & Critical Immutability', () => {
       expect(publishRes.body.content.status).toBe('PUBLISHED');
       expect(publishRes.body.content.publishedAt).toBeTruthy();
       expect(publishRes.body.content.publishedBy._id).toBe(editor.user.id);
+      expect(publishRes.body.content.contentNo).toMatch(/^PUB-\d{4}-\d{6}$/);
+      expect(publishRes.body.content.authorRef.name).toBe('Author One');
+      expect(publishRes.body.content.decision.outcome).toBe('PUBLISHED');
+      expect(publishRes.body.content.history.map((h) => h.action)).toEqual([
+        'CREATED',
+        'SUBMITTED',
+        'REJECTED',
+        'EDITED',
+        'RESUBMITTED',
+        'PUBLISHED',
+      ]);
+    });
+  });
+
+  describe('6-Collection Audit Logs, Counters & Workflow Config', () => {
+    test('Audit logs are append-only, record immutability blocks, and editor can manage workflow config', async () => {
+      // Author cannot access editor audit logs or workflow config
+      const authorLogsRes = await request(app)
+        .get('/api/editor/audit-logs')
+        .set('Authorization', `Bearer ${authorOne.token}`);
+      expect(authorLogsRes.status).toBe(403);
+
+      const authorCfgRes = await request(app)
+        .put('/api/editor/config')
+        .set('Authorization', `Bearer ${authorOne.token}`)
+        .send({ maxDraftsPerAuthor: 5 });
+      expect(authorCfgRes.status).toBe(403);
+
+      // Editor updates workflow config
+      const updateCfgRes = await request(app)
+        .put('/api/editor/config')
+        .set('Authorization', `Bearer ${editor.token}`)
+        .send({ maxDraftsPerAuthor: 2, minRejectionReasonLength: 5 });
+      expect(updateCfgRes.status).toBe(200);
+      expect(updateCfgRes.body.config.maxDraftsPerAuthor).toBe(2);
+
+      // Create two sequential drafts (testing Counter sequence + maxDraftsPerAuthor limit)
+      const d1 = await request(app)
+        .post('/api/content')
+        .set('Authorization', `Bearer ${authorOne.token}`)
+        .send({ title: 'First Sequence', body: 'Draft one content body text.' });
+      const d2 = await request(app)
+        .post('/api/content')
+        .set('Authorization', `Bearer ${authorOne.token}`)
+        .send({ title: 'Second Sequence', body: 'Draft two content body text.' });
+      expect(d1.status).toBe(201);
+      expect(d2.status).toBe(201);
+      expect(d1.body.content.contentNo).not.toBe(d2.body.content.contentNo);
+
+      const d3 = await request(app)
+        .post('/api/content')
+        .set('Authorization', `Bearer ${authorOne.token}`)
+        .send({ title: 'Third Sequence', body: 'Should be blocked by maxDraftsPerAuthor.' });
+      expect(d3.status).toBe(400);
+
+      // Audit logs endpoint returns records and AuditLog model blocks mutation/deletion
+      const logsRes = await request(app)
+        .get('/api/editor/audit-logs')
+        .set('Authorization', `Bearer ${editor.token}`);
+      expect(logsRes.status).toBe(200);
+      expect(logsRes.body.items.length).toBeGreaterThan(0);
+
+      await expect(
+        AuditLog.findOneAndUpdate({}, { action: 'TAMPERED' })
+      ).rejects.toMatchObject({ statusCode: 403 });
+      await expect(AuditLog.deleteMany({})).rejects.toMatchObject({ statusCode: 403 });
     });
   });
 

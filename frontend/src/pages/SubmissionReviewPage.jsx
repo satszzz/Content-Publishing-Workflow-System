@@ -13,6 +13,7 @@ import {
 } from '../utils/formatters';
 import StatusBadge from '../components/StatusBadge';
 import ImmutabilityBanner from '../components/ImmutabilityBanner';
+import ContentTimeline from '../components/ContentTimeline';
 import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
 import ConfirmModal from '../components/ConfirmModal';
@@ -148,6 +149,11 @@ export default function SubmissionReviewPage() {
 
         <article className="rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-sm">
           <div className="flex flex-wrap items-center gap-3">
+            {selected.contentNo && (
+              <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-semibold text-slate-600">
+                {selected.contentNo}
+              </span>
+            )}
             <StatusBadge status={selected.status} />
             <span className="text-xs text-slate-400">{countWords(selected.body)} words</span>
           </div>
@@ -172,6 +178,8 @@ export default function SubmissionReviewPage() {
             {selected.body}
           </div>
         </article>
+
+        <ContentTimeline history={selected.history} />
 
         <ConfirmModal
           isOpen={Boolean(publishTarget)}
