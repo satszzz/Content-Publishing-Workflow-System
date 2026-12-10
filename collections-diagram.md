@@ -36,8 +36,7 @@ This document is the MongoDB entity-relationship reference for **PublishFlow** (
 
 ![FSD-28 Content Publishing Workflow System — MongoDB Collections ERD](collections-diagram.svg)
 
-<details>
-<summary><b>Mermaid ER Diagram Source</b></summary>
+### Entity-Relationship Diagram (Mermaid)
 
 ```mermaid
 erDiagram
@@ -141,7 +140,40 @@ erDiagram
     COUNTERS ||..o{ CONTENTS : "1:M $inc seq -> contentNo"
 ```
 
-</details>
+### Collection & Relationship Overview (ASCII)
+
+```text
++-------------------+       1:M (author, immutable)        +-----------------------------------+
+|       users       | -----------------------------------> |             contents              |
+|-------------------|       0..1:M (publishedBy/rejectedBy)|-----------------------------------|
+| _id (PK)          | -----------------------------------> | _id (PK), contentNo (UK, immut.)  |
+| email (UK)        |                                      | title, body, status               |
+| role (immut.)     |                                      | author (FK), publishedBy/rejected |
++-------------------+                                      |                                   |
+   |      |       |                                        | Embedded Subdocuments:            |
+   |      |       +--- 1:1 (updatedBy) ---+                |  ├── authorRef {userId, name}     |
+   |      |                               v                |  ├── decision {outcome, by, ...}  |
+   |      |                    +---------------------+     |  └── history[] [{action, ...}]    |
+   |      |                    |   workflow_config   |     +-----------------------------------+
+   |      |                    |---------------------|           ^                       |
+   |      |                    | _id: PUBLISHING_... |           | 1:M ($inc seq)        | 1:M
+   |      |                    | maxDraftsPerAuthor  |    +--------------+               | (entityId =
+   |      |                    | minRejectionReason  |    |   counters   |               |  contentNo)
+   |      |                    +---------------------+    |--------------|               |
+   |      |                                               | _id (PK)     |               |
+   |      +--- 1:M (userId) ---> +------------------+     | seq          |               |
+   |                             |  revoked_tokens  |     +--------------+               |
+   |                             |------------------|                                    |
+   |                             | jti (UK)         |                                    v
+   |                             | expiresAt (TTL)  |                         +---------------------+
+   |                             +------------------+                         |     audit_logs      |
+   |                                                                          |---------------------|
+   +-------------------------- 0..1:M (actor.userId) -----------------------> | _id (PK), action    |
+                                                                              | actor {userId, ...} |
+                                                                              | entityType/entityId |
+                                                                              | (append-only, 403)  |
+                                                                              +---------------------+
+```
 
 ---
 
@@ -160,6 +192,23 @@ erDiagram
 | 9 | `users` → `workflow_config` | `1:1` | `workflow_config.updatedBy` | Extended ref `{ userId, name }` |
 | 10 | `users` → `audit_logs` | `0..1:M` | `audit_logs.actor` | `{ userId, email, role }` (`SYSTEM` on unknown login) |
 | 11 | `contents` → `audit_logs` | `1:M` | `audit_logs.entityType` + `entityId` | Polymorphic link (`CONTENT` + `contentNo`) |
+
+---
+
+## Indexes & Constraints
+
+| Collection | Index / Key | Type | Purpose |
+| --- | --- | --- | --- |
+| `users` | `{ email: 1 }` | Unique | Prevents duplicate accounts; fast login lookup |
+| `contents` | `{ contentNo: 1 }` | Unique, Sparse | Enforces unique `PUB-YYYY-NNNNNN` IDs |
+| `contents` | `{ author: 1 }`, `{ status: 1 }` | Single-field | Fast per-author and per-status filtering |
+| `contents` | `{ author: 1, status: 1, updatedAt: -1 }` | Compound | Author dashboard & sorted content lists |
+| `contents` | `{ status: 1, submittedAt: -1 }` | Compound | Editor review queue sorted by submission time |
+| `audit_logs` | `{ action: 1 }`, `{ entityType: 1 }`, `{ entityId: 1 }`, `{ at: 1 }` | Single-field | Filtering audit logs by action/entity/time |
+| `audit_logs` | `{ entityType: 1, entityId: 1, at: -1 }` | Compound | Entity-scoped audit history queries |
+| `revoked_tokens` | `{ jti: 1 }` | Unique | Fast JWT revocation lookup in `protect` middleware |
+| `revoked_tokens` | `{ userId: 1 }` | Single-field | Lookup revoked tokens by user |
+| `revoked_tokens` | `{ expiresAt: 1 }` (`expireAfterSeconds: 0`) | TTL | Auto-deletes expired revoked JWT entries |
 
 ---
 
