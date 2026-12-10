@@ -1,4 +1,4 @@
-# FSD-28 — Content Publishing Workflow System (PublishFlow)
+# Content Publishing Workflow System (PublishFlow)
 
 > **Assignment ID:** FSD-28 | **Organization:** T.I.M.E. Placement Training Programme  
 > **Live Site:** https://content-publishing-workflow-system.vercel.app
