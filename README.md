@@ -1,7 +1,8 @@
 # Content Publishing Workflow System (PublishFlow)
 
 > **Assignment ID:** FSD-28 | **Organization:** T.I.M.E. Placement Training Programme  
-> **Live Site:** https://content-publishing-workflow-system.vercel.app
+> **Live Site:** https://content-publishing-workflow-system.vercel.app  
+> **Full Technical Documentation:** [DOCUMENTATION.md](DOCUMENTATION.md) | **Database ERD:** [collections-diagram.md](collections-diagram.md)
 
 ## 1. Project Overview
 
@@ -37,7 +38,7 @@ The system strictly enforces **JWT authentication**, **server-side role-based ac
 | **Frontend** | React 18, Vite, JavaScript, Tailwind CSS, React Router DOM, Axios, Lucide React |
 | **Backend** | Node.js, Express.js, Mongoose, JSON Web Token (`jsonwebtoken`), `bcryptjs`, `dotenv`, `cors` |
 | **Database** | MongoDB / MongoDB Atlas |
-| **Testing** | Jest, Supertest, `mongodb-memory-server` |
+| **Testing** | Jest, Supertest, `mongodb-memory-server` (Backend) · Vitest, React Testing Library, `jsdom` (Frontend) · Postman |
 | **Deployment** | Vercel (Frontend), Render (Backend), MongoDB Atlas (Database) |
 
 ---
@@ -196,13 +197,18 @@ Satszzz/
 │   │   ├── authMiddleware.js
 │   │   └── errorMiddleware.js
 │   ├── models/
+│   │   ├── AuditLog.js
 │   │   ├── Content.js
-│   │   └── User.js
+│   │   ├── Counter.js
+│   │   ├── RevokedToken.js
+│   │   ├── User.js
+│   │   └── WorkflowConfig.js
 │   ├── routes/
 │   │   ├── authRoutes.js
 │   │   ├── contentRoutes.js
 │   │   └── editorRoutes.js
 │   ├── services/
+│   │   ├── auditService.js
 │   │   ├── authService.js
 │   │   └── contentService.js
 │   ├── tests/
@@ -226,19 +232,28 @@ Satszzz/
 │   │   ├── pages/
 │   │   ├── routes/
 │   │   ├── services/
+│   │   ├── tests/
 │   │   ├── utils/
 │   │   ├── App.jsx
 │   │   ├── index.css
 │   │   └── main.jsx
 │   ├── .env.example
+│   ├── README.md
 │   ├── index.html
 │   ├── package.json
 │   ├── postcss.config.js
 │   ├── tailwind.config.js
 │   ├── vercel.json
 │   └── vite.config.js
+├── postman/
+│   ├── PublishFlow-Local.postman_environment.json
+│   ├── PublishFlow-Production.postman_environment.json
+│   └── PublishFlow.postman_collection.json
 ├── .gitignore
+├── DOCUMENTATION.md
 ├── README.md
+├── collections-diagram.md
+├── collections-diagram.svg
 └── render.yaml
 ```
 
@@ -306,10 +321,15 @@ npm run build
 
 ## 14. Testing Instructions
 
-The backend includes Jest + Supertest integration tests using `mongodb-memory-server` (including a disk-backed restart persistence test):
+The project includes both **backend** (Jest + Supertest + `mongodb-memory-server`) and **frontend** (Vitest + React Testing Library) automated test suites, plus a sequential Postman collection in [postman/](postman/):
 
 ```bash
+# Backend integration tests (15 tests)
 cd backend
+npm test
+
+# Frontend component & workflow tests (8 tests)
+cd ../frontend
 npm test
 ```
 
