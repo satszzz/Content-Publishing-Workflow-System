@@ -267,6 +267,62 @@ describe('Content Workflow, Authorization & Critical Immutability', () => {
         'PUBLISHED',
       ]);
     });
+
+    test('Validation, draft deletion, submitted lock, and dynamic status filtering', async () => {
+      // Short title / body validation
+      const badCreate = await request(app)
+        .post('/api/content')
+        .set('Authorization', `Bearer ${authorOne.token}`)
+        .send({ title: 'Hi', body: 'Too short' });
+      expect(badCreate.status).toBe(400);
+
+      // Create and delete a DRAFT
+      const draftToDelete = await request(app)
+        .post('/api/content')
+        .set('Authorization', `Bearer ${authorOne.token}`)
+        .send({ title: 'Disposable Draft', body: 'Draft content that will be deleted.' });
+      expect(draftToDelete.status).toBe(201);
+
+      const delDraftRes = await request(app)
+        .delete(`/api/content/${draftToDelete.body.content._id}`)
+        .set('Authorization', `Bearer ${authorOne.token}`);
+      expect(delDraftRes.status).toBe(200);
+
+      const afterDelGet = await request(app)
+        .get(`/api/content/${draftToDelete.body.content._id}`)
+        .set('Authorization', `Bearer ${authorOne.token}`);
+      expect(afterDelGet.status).toBe(404);
+
+      // Create, submit, and verify SUBMITTED cannot be edited or deleted while under review
+      const subItem = await request(app)
+        .post('/api/content')
+        .set('Authorization', `Bearer ${authorOne.token}`)
+        .send({ title: 'Under Review Item', body: 'Content locked while under editorial review.' });
+      const subId = subItem.body.content._id;
+
+      await request(app)
+        .patch(`/api/content/${subId}/submit`)
+        .set('Authorization', `Bearer ${authorOne.token}`);
+
+      const editWhileSubmitted = await request(app)
+        .put(`/api/content/${subId}`)
+        .set('Authorization', `Bearer ${authorOne.token}`)
+        .send({ title: 'Sneaky Edit', body: 'Should be blocked while submitted.' });
+      expect(editWhileSubmitted.status).toBe(400);
+
+      const deleteWhileSubmitted = await request(app)
+        .delete(`/api/content/${subId}`)
+        .set('Authorization', `Bearer ${authorOne.token}`);
+      expect(deleteWhileSubmitted.status).toBe(400);
+
+      // Dynamic filtering on GET /api/content/my?status=SUBMITTED
+      const filteredRes = await request(app)
+        .get('/api/content/my?status=SUBMITTED')
+        .set('Authorization', `Bearer ${authorOne.token}`);
+      expect(filteredRes.status).toBe(200);
+      expect(filteredRes.body.items).toHaveLength(1);
+      expect(filteredRes.body.counts.SUBMITTED).toBe(1);
+    });
   });
 
   describe('6-Collection Audit Logs, Counters & Workflow Config', () => {
