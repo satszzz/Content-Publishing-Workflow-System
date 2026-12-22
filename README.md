@@ -1,6 +1,5 @@
 # Content Publishing Workflow System (PublishFlow)
 
-
 > **Assignment ID:** FSD-28 | **Organization:** T.I.M.E. Placement Training Programme  
 > **Live Site:** https://content-publishing-workflow-system.vercel.app  
 > **Full Technical Documentation:** [DOCUMENTATION.md](DOCUMENTATION.md) | **Database ERD:** [collections-diagram.md](collections-diagram.md)
